@@ -1,5 +1,5 @@
 {
-  "name": "engagement-p",
+  "name": "engagement-invite-parents",
   "version": "0.0.0",
   "scripts": {
     "ng": "ng",
@@ -7,7 +7,7 @@
     "build": "ng build",
     "watch": "ng build --watch --configuration development",
     "test": "ng test",
-    "serve:ssr:engagement-p": "node dist/engagement-p/server/server.mjs"
+    "serve:ssr:engagement-invite-parents": "node dist/engagement-invite-parents/server/server.mjs"
   },
   "private": true,
   "packageManager": "npm@11.12.1",

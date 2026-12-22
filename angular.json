@@ -6,7 +6,7 @@
   },
   "newProjectRoot": "projects",
   "projects": {
-    "engagement-p": {
+    "engagement-invite-parents": {
       "projectType": "application",
       "schematics": {
         "@schematics/angular:component": {
@@ -64,10 +64,10 @@
           "builder": "@angular/build:dev-server",
           "configurations": {
             "production": {
-              "buildTarget": "engagement-p:build:production"
+              "buildTarget": "engagement-invite-parents:build:production"
             },
             "development": {
-              "buildTarget": "engagement-p:build:development"
+              "buildTarget": "engagement-invite-parents:build:development"
             }
           },
           "defaultConfiguration": "development"

@@ -7,7 +7,7 @@ import confetti from "canvas-confetti"
   styleUrl: './app.scss'
 })
 export class App implements AfterViewInit, OnDestroy {
-  protected readonly title = signal('engagement-p');
+  protected readonly title = signal('engagement-invite-parents');
 
   @ViewChild('wreathTrigger') wreathTrigger!: ElementRef<HTMLDivElement>;
   @ViewChild('bgMusic') audioPlayer!: ElementRef<HTMLAudioElement>;
@@ -33,6 +33,30 @@ export class App implements AfterViewInit, OnDestroy {
   onUserInteraction() {
     if (!this.isAudioPlaying && !this.isMusicOff) {
       this.tryPlayAudio();
+    }
+  }
+
+  @HostListener('document:visibilitychange')
+  onVisibilityChange() {
+    if (this.audioPlayer && this.audioPlayer.nativeElement) {
+      const audio = this.audioPlayer.nativeElement;
+
+      if (document.hidden) {
+        if (this.isAudioPlaying) {
+          audio.pause();
+          this.isAudioPlaying = false;
+          this.cdr.detectChanges();
+        }
+      } else {
+        if (!this.isMusicOff) {
+          audio.play()
+            .then(() => {
+              this.isAudioPlaying = true;
+              this.cdr.detectChanges();
+            })
+            .catch(error => console.log('Auto-resume deferred:', error));
+        }
+      }
     }
   }
 
